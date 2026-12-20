@@ -1,154 +1,61 @@
-
-<!DOCTYPE html>
-<html lang="en">
+<!doctype html>
+<html lang="hi">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#10152b">
 <title>My AI Assistant</title>
 <style>
-* { box-sizing: border-box; }
-body {
-  margin: 0;
-  font-family: Arial, sans-serif;
-  background: #10152b;
-  color: white;
-  text-align: center;
-  padding: 20px;
-}
-h1 { color: #72d8ff; }
-.avatar {
-  width: 180px;
-  height: 180px;
-  border-radius: 50%;
-  background: linear-gradient(135deg,#54d8ff,#8255ff);
-  margin: 35px auto 20px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 105px;
-  box-shadow: 0 0 35px #6655ff;
-}
-.talking { animation: bounce .5s infinite alternate; }
-@keyframes bounce {
-  to { transform: translateY(-8px); }
-}
-#status { color: #8eeaff; }
-#chat {
-  background: #202945;
-  border-radius: 15px;
-  padding: 15px;
-  margin: 20px auto;
-  min-height: 100px;
-  max-width: 500px;
-  text-align: left;
-}
-input {
-  width: 65%;
-  padding: 14px;
-  border-radius: 10px;
-  border: none;
-}
-button {
-  padding: 13px;
-  margin: 5px;
-  border: none;
-  border-radius: 10px;
-  background: #5a72ff;
-  color: white;
-  font-weight: bold;
-}
+:root{color-scheme:dark;--bg:#0b1020;--panel:#151e35;--line:#283653;--accent:#7c8cff;--cyan:#62e4ee;--text:#f4f7ff;--muted:#aab6d0}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(circle at 50% -10%,#263b69 0,#111a31 42%,var(--bg) 78%);font:16px system-ui,-apple-system,Segoe UI,sans-serif;color:var(--text);padding:22px 14px}
+.app{max-width:760px;margin:auto}.top{display:flex;justify-content:space-between;align-items:center;gap:12px}.brand{font-weight:800;letter-spacing:.2px;font-size:20px}.brand span{color:var(--cyan)}select,button,input{font:inherit}select{background:#1b2945;color:var(--text);border:1px solid var(--line);border-radius:12px;padding:10px}
+.hero{text-align:center;padding:28px 0 18px}.avatar{width:118px;height:118px;margin:0 auto 14px;border-radius:50%;display:grid;place-items:center;font-size:66px;background:linear-gradient(140deg,#52d9e8,#7467ff);box-shadow:0 0 45px #5c75ff66}.talking{animation:pulse .65s infinite alternate}@keyframes pulse{to{transform:translateY(-5px) scale(1.04);box-shadow:0 0 65px #65dfff99}}
+h1{font-size:clamp(25px,5vw,34px);margin:8px 0}.sub{color:var(--muted);margin:0}.status{color:var(--cyan);font-size:13px;margin-top:10px}
+.panel{background:#111a2ddd;border:1px solid var(--line);border-radius:20px;overflow:hidden;box-shadow:0 18px 55px #0004}.messages{height:min(48vh,440px);min-height:260px;overflow:auto;padding:18px;display:flex;flex-direction:column;gap:12px}.msg{max-width:88%;padding:12px 14px;border-radius:16px;line-height:1.5;white-space:pre-wrap;overflow-wrap:anywhere}.ai{align-self:flex-start;background:#202e4b;border:1px solid #304363}.user{align-self:flex-end;background:linear-gradient(135deg,#586bdb,#6657bb)}.who{font-size:11px;color:#b9c9e8;display:block;margin-bottom:4px}
+.composer{border-top:1px solid var(--line);padding:12px;display:flex;gap:8px;flex-wrap:wrap}.composer input{flex:1 1 190px;min-width:0;background:#0c1427;border:1px solid var(--line);border-radius:13px;padding:14px;color:white;outline:none}.composer input:focus{border-color:var(--accent)}button{border:0;border-radius:13px;padding:12px 15px;background:var(--accent);color:white;font-weight:700;cursor:pointer}button.secondary{background:#263653}button:disabled{opacity:.5;cursor:wait}.hint{text-align:center;color:var(--muted);font-size:12px;margin:14px 0}.warning{margin-top:14px;padding:12px 14px;border:1px solid #67532d;border-radius:12px;color:#e9d6a5;font-size:13px;background:#342b1a55}
+@media(max-width:420px){body{padding:14px 10px}.top{align-items:flex-start}.brand{font-size:17px}.messages{height:48vh}.composer{gap:6px}.composer button{padding:11px}}
 </style>
 </head>
 <body>
-
-<h1>My AI Assistant</h1>
-
-<div class="avatar" id="avatar">🤖</div>
-
-<h2>AI Friend</h2>
-<p id="status">Hello! I am ready to talk.</p>
-
-<div id="chat">
-  <p>AI: Hello! How can I help you?</p>
-</div>
-
-<input id="message" placeholder="Type your message...">
-<button onclick="sendMessage()">Send</button>
-<br>
-<button onclick="listen()">🎤 Speak</button>
-<button onclick="stopVoice()">Stop</button>
-
+<main class="app">
+  <header class="top"><div class="brand">✨ My <span>AI</span> Assistant</div>
+    <select id="language" aria-label="Language"><option value="hi-IN">हिन्दी</option><option value="ur-PK">اردو</option><option value="en-US">English</option></select>
+  </header>
+  <section class="hero">
+    <div class="avatar" id="avatar">🤖</div>
+    <h1>आपका AI दोस्त</h1>
+    <p class="sub">पूछिए, सीखिए और बात कीजिए।</p>
+    <div class="status" id="status" aria-live="polite">तैयार हूँ — अपना सवाल लिखें।</div>
+  </section>
+  <section class="panel">
+    <div class="messages" id="messages" aria-live="polite">
+      <div class="msg ai"><span class="who">AI Assistant</span>नमस्ते! मैं आपका AI Assistant हूँ। आज मैं आपकी क्या मदद करूँ?</div>
+    </div>
+    <form class="composer" id="chatForm">
+      <input id="message" autocomplete="off" maxlength="2000" placeholder="यहाँ अपना सवाल लिखें…" aria-label="अपना संदेश लिखें">
+      <button type="submit" id="sendBtn">भेजें</button>
+      <button type="button" class="secondary" id="micBtn">🎤 बोलें</button>
+      <button type="button" class="secondary" id="stopBtn">आवाज़ रोकें</button>
+    </form>
+  </section>
+  <p class="hint">माइक के लिए ब्राउज़र की अनुमति दें। आवाज़ की सुविधा डिवाइस और ब्राउज़र पर निर्भर करती है।</p>
+  <div class="warning" id="setupNote">AI सर्वर अभी जोड़ना बाकी है। अगला चरण Cloudflare Worker पर सुरक्षित API कनेक्शन सेट करना है। अपनी API Key इस पेज या GitHub में कभी न डालें।</div>
+</main>
 <script>
-const avatar = document.getElementById("avatar");
-const statusText = document.getElementById("status");
-const chat = document.getElementById("chat");
-
-function speak(text) {
-  speechSynthesis.cancel();
-  const voice = new SpeechSynthesisUtterance(text);
-  voice.lang = "en-US";
-  voice.onstart = () => avatar.classList.add("talking");
-  voice.onend = () => avatar.classList.remove("talking");
-  speechSynthesis.speak(voice);
-}
-
-function reply(text) {
-  const msg = text.toLowerCase();
-  let answer = "Hello! I am your AI assistant. I am ready to help you.";
-
-  if (msg.includes("hello") || msg.includes("hi"))
-    answer = "Hello! How are you today?";
-  else if (msg.includes("name"))
-    answer = "My name is your AI Assistant.";
-  else if (msg.includes("youtube"))
-    answer = "I can help you prepare YouTube videos and descriptions.";
-  else if (msg.includes("facebook"))
-    answer = "I can help you prepare Facebook posts.";
-  else if (msg.includes("tiktok"))
-    answer = "I can help you prepare TikTok videos.";
-  else if (msg.includes("thank"))
-    answer = "You are welcome!";
-
-  chat.innerHTML += "<p><b>You:</b> " + text.replace(/[<>&]/g, "") + "</p>";
-  chat.innerHTML += "<p><b>AI:</b> " + answer + "</p>";
-  speak(answer);
-}
-
-function sendMessage() {
-  const input = document.getElementById("message");
-  const text = input.value.trim();
-  if (!text) return;
-  input.value = "";
-  reply(text);
-}
-
-function listen() {
-  const SpeechRecognition =
-    window.SpeechRecognition || window.webkitSpeechRecognition;
-
-  if (!SpeechRecognition) {
-    statusText.textContent = "Voice recognition is not supported here.";
-    return;
-  }
-
-  const recognition = new SpeechRecognition();
-  recognition.lang = "en-US";
-  recognition.onstart = () => statusText.textContent = "Listening...";
-  recognition.onresult = event => {
-    const text = event.results[0][0].transcript;
-    statusText.textContent = "I heard you!";
-    reply(text);
-  };
-  recognition.onerror = () => statusText.textContent = "Please try again.";
-  recognition.onend = () => statusText.textContent = "Ready to talk.";
-  recognition.start();
-}
-
-function stopVoice() {
-  speechSynthesis.cancel();
-  avatar.classList.remove("talking");
-}
+const API_URL = "PASTE_YOUR_CLOUDFLARE_WORKER_URL_HERE/chat";
+const messagesEl=document.getElementById("messages"),input=document.getElementById("message"),statusEl=document.getElementById("status"),avatar=document.getElementById("avatar"),sendBtn=document.getElementById("sendBtn"),lang=document.getElementById("language");
+const history=[];
+const prompts={"hi-IN":"आप एक मददगार AI सहायक हैं। उपयोगकर्ता की भाषा में सरल, स्पष्ट और उपयोगी जवाब दें।","ur-PK":"آپ ایک مددگار AI معاون ہیں۔ صارف کی زبان میں آسان، واضح اور مفید جواب دیں۔","en-US":"You are a helpful AI assistant. Give clear, useful answers in the user's language."};
+function addMessage(role,text){const el=document.createElement("div");el.className="msg "+(role==="user"?"user":"ai");const who=document.createElement("span");who.className="who";who.textContent=role==="user"?"आप":"AI Assistant";const body=document.createElement("span");body.textContent=text;el.append(who,body);messagesEl.appendChild(el);messagesEl.scrollTop=messagesEl.scrollHeight;}
+function speak(text){if(!("speechSynthesis" in window))return;speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);u.lang=lang.value;u.onstart=()=>avatar.classList.add("talking");u.onend=()=>avatar.classList.remove("talking");speechSynthesis.speak(u);}
+async function sendMessage(text){const value=(text??input.value).trim();if(!value)return;input.value="";addMessage("user",value);history.push({role:"user",content:value});sendBtn.disabled=true;statusEl.textContent="AI जवाब तैयार कर रहा है…";
+try{if(API_URL.includes("PASTE_YOUR_CLOUDFLARE_WORKER_URL_HERE"))throw new Error("अभी सुरक्षित AI सर्वर का URL सेट नहीं हुआ है। अगला सेटअप चरण बाकी है।");const res=await fetch(API_URL,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({messages:history.slice(-12),language:lang.value})});const data=await res.json();if(!res.ok)throw new Error(data.error||"सर्वर से जवाब नहीं मिला।");const answer=data.reply||"मुझे जवाब नहीं मिला।";history.push({role:"assistant",content:answer});addMessage("assistant",answer);speak(answer);statusEl.textContent="तैयार हूँ — अगला सवाल पूछिए।";}
+catch(err){history.pop();addMessage("assistant",err.message);statusEl.textContent="कनेक्शन सेटअप की जरूरत है।";}
+finally{sendBtn.disabled=false;input.focus();}}
+document.getElementById("chatForm").addEventListener("submit",e=>{e.preventDefault();sendMessage();});
+document.getElementById("stopBtn").addEventListener("click",()=>{speechSynthesis.cancel();avatar.classList.remove("talking");});
+document.getElementById("micBtn").addEventListener("click",()=>{const SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR){statusEl.textContent="इस ब्राउज़र में voice typing उपलब्ध नहीं है।";return;}const rec=new SR();rec.lang=lang.value;rec.onstart=()=>statusEl.textContent="सुन रहा हूँ…";rec.onresult=e=>{input.value=e.results[0][0].transcript;sendMessage(input.value);};rec.onerror=()=>statusEl.textContent="माइक की अनुमति जाँचें और फिर कोशिश करें।";rec.onend=()=>{if(statusEl.textContent==="सुन रहा हूँ…")statusEl.textContent="तैयार हूँ।";};rec.start();});
+lang.addEventListener("change",()=>{const p={"hi-IN":"भाषा हिन्दी चुनी गई।","ur-PK":"اردو زبان منتخب ہے۔","en-US":"English selected."};statusEl.textContent=p[lang.value];});
 </script>
-
 </body>
 </html>
