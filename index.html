@@ -1,0 +1,154 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My AI Assistant</title>
+<style>
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #10152b;
+  color: white;
+  text-align: center;
+  padding: 20px;
+}
+h1 { color: #72d8ff; }
+.avatar {
+  width: 180px;
+  height: 180px;
+  border-radius: 50%;
+  background: linear-gradient(135deg,#54d8ff,#8255ff);
+  margin: 35px auto 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 105px;
+  box-shadow: 0 0 35px #6655ff;
+}
+.talking { animation: bounce .5s infinite alternate; }
+@keyframes bounce {
+  to { transform: translateY(-8px); }
+}
+#status { color: #8eeaff; }
+#chat {
+  background: #202945;
+  border-radius: 15px;
+  padding: 15px;
+  margin: 20px auto;
+  min-height: 100px;
+  max-width: 500px;
+  text-align: left;
+}
+input {
+  width: 65%;
+  padding: 14px;
+  border-radius: 10px;
+  border: none;
+}
+button {
+  padding: 13px;
+  margin: 5px;
+  border: none;
+  border-radius: 10px;
+  background: #5a72ff;
+  color: white;
+  font-weight: bold;
+}
+</style>
+</head>
+<body>
+
+<h1>My AI Assistant</h1>
+
+<div class="avatar" id="avatar">🤖</div>
+
+<h2>AI Friend</h2>
+<p id="status">Hello! I am ready to talk.</p>
+
+<div id="chat">
+  <p>AI: Hello! How can I help you?</p>
+</div>
+
+<input id="message" placeholder="Type your message...">
+<button onclick="sendMessage()">Send</button>
+<br>
+<button onclick="listen()">🎤 Speak</button>
+<button onclick="stopVoice()">Stop</button>
+
+<script>
+const avatar = document.getElementById("avatar");
+const statusText = document.getElementById("status");
+const chat = document.getElementById("chat");
+
+function speak(text) {
+  speechSynthesis.cancel();
+  const voice = new SpeechSynthesisUtterance(text);
+  voice.lang = "en-US";
+  voice.onstart = () => avatar.classList.add("talking");
+  voice.onend = () => avatar.classList.remove("talking");
+  speechSynthesis.speak(voice);
+}
+
+function reply(text) {
+  const msg = text.toLowerCase();
+  let answer = "Hello! I am your AI assistant. I am ready to help you.";
+
+  if (msg.includes("hello") || msg.includes("hi"))
+    answer = "Hello! How are you today?";
+  else if (msg.includes("name"))
+    answer = "My name is your AI Assistant.";
+  else if (msg.includes("youtube"))
+    answer = "I can help you prepare YouTube videos and descriptions.";
+  else if (msg.includes("facebook"))
+    answer = "I can help you prepare Facebook posts.";
+  else if (msg.includes("tiktok"))
+    answer = "I can help you prepare TikTok videos.";
+  else if (msg.includes("thank"))
+    answer = "You are welcome!";
+
+  chat.innerHTML += "<p><b>You:</b> " + text.replace(/[<>&]/g, "") + "</p>";
+  chat.innerHTML += "<p><b>AI:</b> " + answer + "</p>";
+  speak(answer);
+}
+
+function sendMessage() {
+  const input = document.getElementById("message");
+  const text = input.value.trim();
+  if (!text) return;
+  input.value = "";
+  reply(text);
+}
+
+function listen() {
+  const SpeechRecognition =
+    window.SpeechRecognition || window.webkitSpeechRecognition;
+
+  if (!SpeechRecognition) {
+    statusText.textContent = "Voice recognition is not supported here.";
+    return;
+  }
+
+  const recognition = new SpeechRecognition();
+  recognition.lang = "en-US";
+  recognition.onstart = () => statusText.textContent = "Listening...";
+  recognition.onresult = event => {
+    const text = event.results[0][0].transcript;
+    statusText.textContent = "I heard you!";
+    reply(text);
+  };
+  recognition.onerror = () => statusText.textContent = "Please try again.";
+  recognition.onend = () => statusText.textContent = "Ready to talk.";
+  recognition.start();
+}
+
+function stopVoice() {
+  speechSynthesis.cancel();
+  avatar.classList.remove("talking");
+}
+</script>
+
+</body>
+</html>
